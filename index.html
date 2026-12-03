@@ -1,0 +1,648 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101711">
+  <meta name="description" content="Gecko — Discover a better digital experience.">
+  <title>Gecko — Digital Experiences</title>
+
+  <link rel="icon" type="image/svg+xml" href="logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #101711;
+      --surface: #17221a;
+      --surface2: #202d22;
+      --green: #b4f36a;
+      --green-dark: #83c944;
+      --white: #f5f7f2;
+      --muted: #a3afa3;
+      --border: rgba(255,255,255,.11);
+      --radius: 22px;
+      --max: 1200px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    button { font: inherit; }
+
+    .container {
+      width: min(var(--max), calc(100% - 48px));
+      margin: auto;
+    }
+
+    .navbar {
+      height: 86px;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(16,23,17,.88);
+      backdrop-filter: blur(18px);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font: 700 25px 'Space Grotesk', sans-serif;
+      letter-spacing: -1.5px;
+    }
+
+    .brand img { width: 37px; height: 37px; }
+
+    .nav-links {
+      display: flex;
+      gap: 35px;
+      align-items: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .nav-links a:hover { color: var(--green); }
+
+    .button {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      border: 0;
+      border-radius: 100px;
+      padding: 13px 23px;
+      background: var(--green);
+      color: #14200f;
+      font-weight: 700;
+      font-size: 14px;
+      transition: .2s ease;
+      cursor: pointer;
+    }
+
+    .button:hover {
+      background: white;
+      transform: translateY(-2px);
+    }
+
+    .button-outline {
+      background: transparent;
+      color: white;
+      border: 1px solid var(--border);
+    }
+
+    .button-outline:hover {
+      background: var(--surface2);
+      color: white;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      color: white;
+      border: 0;
+      font-size: 26px;
+      cursor: pointer;
+    }
+
+    .hero {
+      position: relative;
+      padding: 115px 0 105px;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 650px;
+      height: 650px;
+      border-radius: 50%;
+      background: rgba(180,243,106,.09);
+      filter: blur(100px);
+      right: -220px;
+      top: -170px;
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 70px;
+      align-items: center;
+      position: relative;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 27px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 14px var(--green);
+    }
+
+    h1, h2, h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      letter-spacing: -2px;
+      line-height: 1.08;
+    }
+
+    h1 {
+      font-size: clamp(52px, 7vw, 84px);
+      max-width: 750px;
+    }
+
+    h1 span { color: var(--green); }
+
+    .hero-copy {
+      color: var(--muted);
+      font-size: 17px;
+      max-width: 510px;
+      margin: 28px 0 34px;
+      line-height: 1.8;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 13px;
+      flex-wrap: wrap;
+    }
+
+    .visual {
+      position: relative;
+      min-height: 430px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .visual-card {
+      width: 100%;
+      max-width: 420px;
+      aspect-ratio: 1;
+      border: 1px solid rgba(180,243,106,.2);
+      background: linear-gradient(145deg,#263a29,#152119 65%);
+      border-radius: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .visual-card::before, .visual-card::after {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(180,243,106,.12);
+      border-radius: 50%;
+      width: 320px;
+      height: 320px;
+    }
+
+    .visual-card::after {
+      width: 230px;
+      height: 230px;
+    }
+
+    .gecko-mark {
+      font-size: 145px;
+      position: relative;
+      z-index: 2;
+      filter: drop-shadow(0 15px 40px rgba(180,243,106,.3));
+    }
+
+    .floating {
+      position: absolute;
+      z-index: 3;
+      background: #263429;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px 19px;
+      box-shadow: 0 15px 40px rgba(0,0,0,.25);
+    }
+
+    .floating.one { top: 30px; right: -12px; }
+    .floating.two { bottom: 30px; left: -20px; }
+
+    .floating small {
+      color: var(--muted);
+      display: block;
+      font-size: 11px;
+    }
+
+    .floating strong {
+      color: var(--green);
+      font-size: 17px;
+    }
+
+    section { scroll-margin-top: 100px; }
+
+    .section { padding: 100px 0; }
+
+    .section-heading {
+      max-width: 650px;
+      margin-bottom: 48px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(36px,5vw,56px);
+      margin-bottom: 19px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 18px;
+    }
+
+    .feature-card {
+      padding: 32px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      transition: .25s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(180,243,106,.5);
+    }
+
+    .feature-icon {
+      width: 51px;
+      height: 51px;
+      display: grid;
+      place-items: center;
+      border-radius: 15px;
+      background: rgba(180,243,106,.1);
+      color: var(--green);
+      font-size: 23px;
+      margin-bottom: 25px;
+    }
+
+    .feature-card h3 {
+      font-size: 21px;
+      letter-spacing: -.5px;
+      margin-bottom: 13px;
+    }
+
+    .feature-card p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .about {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 90px;
+      align-items: center;
+    }
+
+    .about h2 {
+      font-size: clamp(38px,5vw,57px);
+      margin-bottom: 23px;
+    }
+
+    .about p {
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .about-art {
+      min-height: 350px;
+      border-radius: 30px;
+      background:
+        radial-gradient(circle at 50% 50%,rgba(180,243,106,.22),transparent 60%),
+        linear-gradient(140deg,#253d2b,#152019);
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--border);
+      font-size: 120px;
+    }
+
+    .cta {
+      padding: 100px 0;
+      text-align: center;
+    }
+
+    .cta-panel {
+      background: linear-gradient(130deg,#293e2a,#19251b);
+      border: 1px solid rgba(180,243,106,.22);
+      border-radius: 32px;
+      padding: 75px 25px;
+    }
+
+    .cta h2 {
+      font-size: clamp(36px,5vw,58px);
+      margin-bottom: 20px;
+    }
+
+    .cta p {
+      color: var(--muted);
+      max-width: 540px;
+      margin: 0 auto 30px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 40px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+      flex-wrap: wrap;
+    }
+
+    .footer-copy, .footer-links {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .footer-links { display: flex; gap: 25px; }
+
+    .footer-links a:hover { color: var(--green); }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: .7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media(max-width:850px) {
+      .hero-grid, .about-grid { grid-template-columns: 1fr; gap: 45px; }
+      .hero { padding: 80px 0; }
+      .visual { min-height: 350px; }
+      .features { grid-template-columns: 1fr 1fr; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 85px;
+        left: 0;
+        right: 0;
+        padding: 25px;
+        background: #17221a;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+        border-bottom: 1px solid var(--border);
+      }
+      .nav-links.open { display: flex; }
+      .menu-toggle { display: block; }
+      .nav-cta { display: none; }
+    }
+
+    @media(max-width:560px) {
+      .container { width: calc(100% - 36px); }
+      .features { grid-template-columns: 1fr; }
+      .hero { padding: 65px 0; }
+      .visual { min-height: 300px; }
+      .visual-card { max-width: 310px; border-radius: 30px; }
+      .gecko-mark { font-size: 105px; }
+      .floating.one { right: -3px; }
+      .floating.two { left: -3px; }
+      .section { padding: 70px 0; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="navbar">
+  <div class="container nav-inner">
+    <a href="#home" class="brand">
+      <img src="logo.svg" alt="Gecko logo">
+      GECKO
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <a href="#contact" class="button nav-cta">Get in touch ↗</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      <div class="reveal">
+        <div class="eyebrow"><span class="dot"></span> Welcome to Gecko</div>
+
+        <h1>A fresh perspective on <span>what's possible.</span></h1>
+
+        <p class="hero-copy">
+          Explore a smarter, more thoughtful digital experience.
+          Discover what Gecko can do and where new ideas can take you.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#services" class="button">Explore more ↗</a>
+          <a href="#about" class="button button-outline">Discover Gecko</a>
+        </div>
+      </div>
+
+      <div class="visual reveal">
+        <div class="visual-card">
+          <div class="gecko-mark">🦎</div>
+        </div>
+        <div class="floating one">
+          <small>Welcome to</small>
+          <strong>GECKO</strong>
+        </div>
+        <div class="floating two">
+          <small>Think different.</small>
+          <strong>Move forward ↗</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="services">
+    <div class="container">
+      <div class="section-heading reveal">
+        <div class="eyebrow"><span class="dot"></span> What we offer</div>
+        <h2>Built around better experiences.</h2>
+        <p>
+          A flexible space to introduce your products, services,
+          ideas and the things that make Gecko different.
+        </p>
+      </div>
+
+      <div class="features">
+        <article class="feature-card reveal">
+          <div class="feature-icon">✳</div>
+          <h3>Innovation</h3>
+          <p>Fresh ideas and thoughtful approaches designed to create new possibilities.</p>
+        </article>
+
+        <article class="feature-card reveal">
+          <div class="feature-icon">◈</div>
+          <h3>Experience</h3>
+          <p>A clear, intuitive experience with attention to every detail.</p>
+        </article>
+
+        <article class="feature-card reveal">
+          <div class="feature-icon">↗</div>
+          <h3>Growth</h3>
+          <p>A forward-looking approach that gives ideas room to develop.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section about" id="about">
+    <div class="container about-grid">
+      <div class="about-art reveal" aria-hidden="true">🦎</div>
+
+      <div class="reveal">
+        <div class="eyebrow"><span class="dot"></span> About Gecko</div>
+        <h2>Different by nature.</h2>
+        <p>
+          Gecko is a brand built around adaptability, creativity
+          and the confidence to explore something different.
+        </p>
+        <p>
+          This section can be customized with the original company's
+          story, mission, history and values.
+        </p>
+        <a href="#contact" class="button">Let's connect ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" id="contact">
+    <div class="container">
+      <div class="cta-panel reveal">
+        <div class="eyebrow"><span class="dot"></span> Get started</div>
+        <h2>Let's make something happen.</h2>
+        <p>
+          Have a question or want to learn more?
+          Get in touch and start a conversation.
+        </p>
+        <a class="button" href="mailto:hello@gecko.mn">Contact Gecko ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <a href="#home" class="brand">
+      <img src="logo.svg" alt="">
+      GECKO
+    </a>
+
+    <div class="footer-copy">
+      © <span id="year"></span> Gecko. All rights reserved.
+    </div>
+
+    <div class="footer-links">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+
+  menuToggle.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', String(open));
+    menuToggle.textContent = open ? '✕' : '☰';
+  });
+
+  document.querySelectorAll('#navLinks a').forEach(link => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.textContent = '☰';
+    });
+  });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(element => {
+    observer.observe(element);
+  });
+</script>
+
+</body>
+</html>
